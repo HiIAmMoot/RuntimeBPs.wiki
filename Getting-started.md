@@ -1,0 +1,1 @@
+This Wiki will get you started with adding your own variable types and functions.
