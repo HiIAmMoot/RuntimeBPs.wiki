@@ -4,7 +4,8 @@ To add a new function, one needs to make a derived class of RuntimeBpObject. Tak
 Here's an example for a simple if statement.
 
 ```cpp
-.cpp
+// .cpp
+
 UBranch::UBranch()
 {
 	NodeName = "Branch";
@@ -36,7 +37,7 @@ void UBranch::Execute(int Index, int FromLoopIndex)
 ```
 
 ```cpp
-.h
+// .h
 UCLASS()
 class RUNTIMEBLUEPRINTS_API UBranch : public URuntimeBpObject
 {
