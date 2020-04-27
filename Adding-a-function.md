@@ -38,6 +38,7 @@ void UBranch::Execute(int Index, int FromLoopIndex)
 
 ```cpp
 // .h
+
 UCLASS()
 class RUNTIMEBLUEPRINTS_API UBranch : public URuntimeBpObject
 {
@@ -49,4 +50,5 @@ public:
 
 	virtual void Execute(int Index, int FromLoopIndex = -1) override;
 
-};```
+};
+```
