@@ -2,6 +2,7 @@
 Not all functions can be multithreaded. Spawning an actor or printing a string must happen on the GameThread. Any return values that are from functions executed in the GameThread must be declared variables in the header. In this example one of such variables is SpawnedActor.
 
 ```cpp
+// cpp
 void USpawn::Execute(int Index, int FromLoopIndex)
 {
 	SpawnedActor = nullptr;
@@ -35,4 +36,24 @@ void USpawn::Execute(int Index, int FromLoopIndex)
 		Super::Execute(0, FromLoopIndex);// Index here is the output pins array index
 	}
 }
+```
+
+```cpp
+// .h
+UCLASS()
+class RUNTIMEBLUEPRINTS_API USpawn : public URuntimeBpObject
+{
+	GENERATED_BODY()
+
+public:
+
+	// This variable is set once the actor is spawned. Reason why it needs to be a variable here and not a local variable in the function is because of multithreading
+	// Spawning can only happen in the gamethread, and if this node is called from an async thread then it needs to make sure the actor is spawned in the gamethread
+	// While making sure the actor reference is returned properly so it can be accessed by the async thread.
+	AActor* SpawnedActor;
+
+	USpawn();
+
+	virtual void Execute(int Index, int FromLoopIndex = -1) override;
+};
 ```
